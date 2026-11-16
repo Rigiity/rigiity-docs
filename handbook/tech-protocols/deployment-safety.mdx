@@ -12,7 +12,7 @@ We deploy deliberately. Continuous deployment is not used for the majority of ta
   - A prominent, widely used third-party action or package is acceptable only when we have audited it as safe and pinned it to an exact version we reviewed. Pinned means it cannot silently change under us; audited means someone actually read what it does.
   - Anything that fails those two tests does not run in our pipelines.
 - **Deployments are manual and deliberate**, performed by someone authorized for the target system. Even some automatic deployments have a human in the loop for verification.
-- **Every release artifact is signed** where possible, so what we publish is verifiable against what we built.
+- **Every release artifact is signed** where possible, so what we publish is verifiable against what we built. The method is defined under [Artifact Signing](/handbook/tech-protocols/artifact-signing).
 - **If a deployment can fail harmlessly, it is not ready.** Error states must be descriptive enough that a user can resolve them without trial-and-error searching.
 
 ### Why we sign on the deployer's machine
@@ -31,7 +31,7 @@ The same shape applies to every system, with the specifics filled in per project
 
 - The verification gate is green: lint, static analysis, and the full test suite pass on the exact code being deployed, not on something close to it.
 - For full-rigor projects: the [mutation spot checks](/handbook/tech-protocols/coding-standards/testing#mutation-spot-checks) have run over the critical modules.
-- The release is signed: artifacts are signed where possible, and the signing happens on the deployer's machine, from a clean checkout or a built artifact whose hash is recorded.
+- The release is signed: artifacts are signed where possible per [Artifact Signing](/handbook/tech-protocols/artifact-signing), from a clean checkout or a built artifact whose hash is recorded.
 - Release notes describe what changed and why, and they never precede green tests.
 - A rollback path exists and is understood before the deploy starts. Deploying without a known way back is how one-way doors get built.
 

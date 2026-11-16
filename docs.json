@@ -44,6 +44,7 @@
               "handbook/tech-protocols/server-access",
               "handbook/tech-protocols/deployment-safety",
               "handbook/tech-protocols/security-guidelines",
+              "handbook/tech-protocols/artifact-signing",
               "handbook/tech-protocols/repo-audits"
             ]
           },

@@ -1,0 +1,17 @@
+---
+title: "Artifact Signing"
+description: "How Rigiity signs release artifacts with Sigstore Cosign."
+---
+
+Every release artifact we publish carries a signature, so anyone can verify that what they downloaded is what we built. This page defines the official method for that: [Sigstore Cosign](https://docs.sigstore.dev/quickstart/quickstart-cosign/), the industry-standard tool for signing and verifying container images and other release artifacts. Git commits have their own rules under the [Security Guidelines](/handbook/tech-protocols/security-guidelines#signing); this page covers artifacts.
+
+## Who signs
+
+- **Only management signs release artifacts.** Signing authority is deliberately narrow: a signature from Rigiity means a specific person in management reviewed and approved the release. Contributors never sign releases, and automation never signs them either.
+- The signer signs from a clean checkout or a built artifact whose hash is recorded, per the [Deployment Safety](/handbook/tech-protocols/deployment-safety#why-we-sign-on-the-deployers-machine) reasoning. CI holds no signing keys.
+
+## Key handling
+
+- Signers use the organization's Cosign key pair, kept in a central secure location accessible only to management. Verifiers only ever need one public key.
+- The private key is protected by a strong passphrase, entered per signing operation, matching the key protection rules in the [Security Guidelines](/handbook/tech-protocols/security-guidelines#signing). It is never committed, copied into CI secrets, or shared outside management.
+- The public key is published in the project's repository or documentation so verifiers have something to check against. If the private key is ever lost or leaked, it is retired immediately, a new pair is generated, and the rotation is noted in the release notes of the first release signed with the replacement.
